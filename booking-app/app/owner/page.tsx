@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { decideBooking, signOut } from "@/app/actions";
 import { type Booking, listBookings } from "@/lib/bookings";
 import { formatWhen } from "@/lib/format-when";
+import { PREP } from "@/lib/options";
 import { isOwner } from "@/lib/owner-session";
 import { SignInForm } from "./sign-in-form";
 
@@ -38,6 +39,17 @@ export default async function OwnerPage() {
   );
 }
 
+// Tells the owner when to plan a longer appointment.
+function PrepNote({ done }: { done: string[] }) {
+  const missing = PREP.filter((item) => !done.includes(item));
+  if (missing.length === 0) return <p>Hair will arrive ready.</p>;
+  return (
+    <p className="extra-time">
+      Plan extra time. Hair won&apos;t be: {missing.join(", ").toLowerCase()}.
+    </p>
+  );
+}
+
 function BookingList({
   title,
   status,
@@ -62,6 +74,15 @@ function BookingList({
             <p>
               {booking.style} · Size: {booking.size} · Length: {booking.length}
             </p>
+            <p>Braiding hair: {booking.hair}</p>
+            <PrepNote done={booking.prep} />
+            {booking.inspo && (
+              <p>
+                <a href={booking.inspo} target="_blank" rel="noreferrer">
+                  See inspo pic
+                </a>
+              </p>
+            )}
             <p>
               {booking.name} · {booking.contact}
             </p>

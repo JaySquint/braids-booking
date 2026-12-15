@@ -7,6 +7,7 @@ import {
   isOwner,
   startOwnerSession,
 } from "@/lib/owner-session";
+import { PREP } from "@/lib/options";
 import {
   type BookingErrors,
   type BookingRequest,
@@ -35,6 +36,10 @@ export async function requestBooking(
     style: readText(form, "style"),
     size: readText(form, "size"),
     length: readText(form, "length"),
+    hair: readText(form, "hair"),
+    // Checkboxes share one name, so getAll returns every ticked box.
+    prep: PREP.filter((item) => form.getAll("prep").includes(item)),
+    inspo: readText(form, "inspo"),
     date: readText(form, "date"),
     time: readText(form, "time"),
     name: readText(form, "name"),

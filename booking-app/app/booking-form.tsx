@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { formatWhen } from "@/lib/format-when";
-import { LENGTHS, SIZES, STYLES } from "@/lib/options";
+import { HAIR, LENGTHS, PREP, SIZES, STYLES } from "@/lib/options";
 import { type BookingFormState, requestBooking } from "./actions";
 import { BraidArt } from "./braid-art";
 
@@ -64,6 +64,46 @@ export function BookingForm() {
         chosen={values?.length}
         error={errors.length}
       />
+      <Choices
+        legend="Braiding hair"
+        name="hair"
+        options={HAIR}
+        chosen={values?.hair}
+        error={errors.hair}
+      />
+
+      <fieldset>
+        <legend>My hair will arrive</legend>
+        <p className="hint">
+          Tick all that apply. If it won&apos;t be ready, that&apos;s OK. Your
+          appointment will take longer, and washing and detangling is an add-on
+          service.
+        </p>
+        <div className="choices">
+          {PREP.map((item) => (
+            <label key={item} className="choice">
+              <input
+                type="checkbox"
+                name="prep"
+                value={item}
+                defaultChecked={values?.prep.includes(item)}
+              />
+              <span>{item}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <label>
+        Link to an inspo pic (optional)
+        <input
+          type="url"
+          name="inspo"
+          placeholder="https://"
+          defaultValue={values?.inspo}
+        />
+        <FieldError message={errors.inspo} />
+      </label>
 
       <div className="pair">
         <label>

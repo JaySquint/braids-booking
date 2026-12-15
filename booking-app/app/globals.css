@@ -67,7 +67,7 @@ legend {
   margin-bottom: 0.5rem;
 }
 
-input:not([type="radio"]),
+input:not([type="radio"], [type="checkbox"]),
 textarea {
   display: block;
   width: 100%;
@@ -89,7 +89,7 @@ textarea {
   gap: 0.75rem;
 }
 
-/* The real radio button covers its card invisibly, so taps and the keyboard
+/* The real radio button or checkbox covers its card invisibly, so taps and the keyboard
    still work the normal way. */
 .style-card,
 .choice {
@@ -173,6 +173,24 @@ button.primary {
 button:disabled {
   opacity: 0.6;
   cursor: default;
+}
+
+.hint {
+  margin-bottom: 0.75rem;
+}
+
+.extra-time {
+  width: fit-content;
+  margin: 0.25rem 0;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--gold);
+  font-weight: 700;
+}
+
+a {
+  color: var(--pink);
+  font-weight: 700;
 }
 
 .error {

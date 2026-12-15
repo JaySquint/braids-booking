@@ -14,3 +14,16 @@ export const STYLES = [
 export const SIZES = ["Small", "Medium", "Large", "Not sure"];
 
 export const LENGTHS = ["Shoulder", "Mid-back", "Waist", "Not sure"];
+
+// From discovery: she always asks who supplies the hair, and charges more when
+// it's her.
+export const HAIR = ["Bringing my own", "Need it supplied (costs extra)"];
+
+// From discovery: she asks whether hair will arrive like this. If it won't,
+// she plans a longer appointment.
+export const PREP = [
+  "Washed",
+  "Detangled",
+  "Stretched",
+  "Free of oils and butters",
+];
