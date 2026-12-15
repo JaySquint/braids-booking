@@ -12,7 +12,9 @@
 
 *What do they do, who are their customers, and what are they trying to grow or improve?*
 
-My partner is a hairstylist and braider who runs her own business. She is starting to grow it. She wants an official way for her clients to make appointments, and something that stands out. TODO: who her clients are, and what "stands out" means to her.
+My partner is a hairstylist and braider who runs her own business. She is starting to grow it. Her clients are anyone who wants their hair done by her.
+
+She wants an official way for clients to make appointments, and she wants booking to have style, not feel bland or boring. If that becomes too much, she is happy with something simple, because it would still be better than what she has now.
 
 ---
 
@@ -21,11 +23,11 @@ My partner is a hairstylist and braider who runs her own business. She is starti
 *One entry per conversation. Use the notes template from the Discovery Guide.*
 
 ### Conversation #1 · [date] TODO · [in person / phone] TODO · with owner
-- **Their goals:** Grow the business, have an official way for clients to book, and stand out. TODO: add detail
-- **How the work happens today:** TODO
+- **Their goals:** Grow the business, have an official way for clients to book, and have that booking feel stylish instead of bland. TODO: what growth looks like for her
+- **How the work happens today:** Clients call, text or message her on Instagram to make an appointment. She writes all her appointments down in one place. TODO: the steps in between
 - **Pain points** (how often · what it costs): TODO
-- **Tools they use now:** TODO
-- **What they've tried / wish existed:** She wishes there were an official way for clients to make appointments. TODO: what she has tried
+- **Tools they use now:** Phone calls, texts, Instagram, and one place where she keeps her appointments. TODO: is that paper or her phone?
+- **What they've tried / wish existed:** She wishes there were an official way for clients to make appointments, with some style to it. A simple version would be fine too. TODO: what she has tried
 - **Best quote:** "..." TODO
 
 ### Conversation #2 · [date] TODO · …
@@ -38,7 +40,11 @@ My partner is a hairstylist and braider who runs her own business. She is starti
 
 ```mermaid
 flowchart TD
-  A["TODO: Step 1"] --> B["Step 2 🔁"] --> C["Step 3 ❌"]
+  A["Client calls"] --> D["TODO: how she and the client settle on a style, date and time"]
+  B["Client texts"] --> D
+  C["Client messages on Instagram"] --> D
+  D --> E["She writes the appointment down in one place"]
+  E --> F["TODO: what happens before the client arrives"]
 ```
 
 ---
@@ -61,10 +67,10 @@ flowchart TD
 
 | Area | Today (existing) | Desired | Gap |
 |---|---|---|---|
-| Booking | TODO | An official way for clients to make appointments | TODO |
-| Standing out | TODO | TODO | TODO |
+| Booking | Calls, texts and Instagram messages, written down in one place | An official way for clients to make appointments | Clients have no official place to book, and she writes down every appointment herself |
+| Standing out | The same calls, texts and messages | Booking that has style and is not bland or boring. Simple is fine if that is too much | Booking does not show any of her style |
 
-**Solution type:** Custom app. *Why does this fit your partner?* TODO
+**Solution type:** Custom app. She wants booking to have its own style, and a page we design ourselves gives us full control over the look. It can also be kept simple, which she said is fine.
 
 ---
 
@@ -94,7 +100,7 @@ flowchart TD
 
 ### Surface
 - **Surface:** Web
-- **Why:** Clients open a link on their phone and book, with nothing to install. TODO: confirm how her clients reach her today.
+- **Why:** Clients open a link on their phone and book, with nothing to install. They already reach her by phone and Instagram, so she can text the link or share it there.
 
 ### Stack
 | Piece | Choice | Why |
@@ -121,13 +127,13 @@ flowchart LR
 
 **The problem we heard:** [1–2 sentences, in their words] TODO
 
-**What we're building:** [1–2 sentences] TODO
+**What we're building:** A booking page with its own style, where your clients choose what they want and ask for a date and time. You get a private page that shows every request in one list.
 
 **How it will help:** [time saved, money saved, fewer mistakes] TODO
 
-**What you'll need to do:** [e.g. "fill out a form when a customer books" / "nothing, it runs automatically"] TODO
+**What you'll need to do:** Share the link with your clients, then open your private page to approve or decline each request.
 
-**What it won't do (yet):** [scope limits] TODO
+**What it won't do (yet):** It won't take payments, send messages to clients, or let you know when a new request comes in. You would still contact each client yourself.
 
 ---
 
