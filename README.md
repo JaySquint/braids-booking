@@ -22,13 +22,19 @@ She wants an official way for clients to make appointments, and she wants bookin
 
 *One entry per conversation. Use the notes template from the Discovery Guide.*
 
-### Conversation #1 · [date] TODO · [in person / phone] TODO · with owner
+### Conversation #1 · December 6, 2026 · in person · with owner
 - **Their goals:** Grow the business, have an official way for clients to book, and have that booking feel stylish instead of bland. TODO: what growth looks like for her
-- **How the work happens today:** Clients call, text or message her on Instagram to make an appointment. She writes all her appointments down in one place. TODO: the steps in between
-- **Pain points** (how often · what it costs): TODO
-- **Tools they use now:** Phone calls, texts, Instagram, and one place where she keeps her appointments. TODO: is that paper or her phone?
-- **What they've tried / wish existed:** She wishes there were an official way for clients to make appointments, with some style to it. A simple version would be fine too. TODO: what she has tried
-- **Best quote:** "..." TODO
+- **How the work happens today:** Clients call, text or message her on Instagram to make an appointment. She replies to each one herself, takes an initial deposit (a recent change), and writes the appointment in the notes on her phone. She always asks for:
+  - the exact style, length and size, plus inspo pics, which she loves to see
+  - whether the client is bringing hair or she is supplying it, which costs extra
+  - whether the client's hair will arrive washed, detangled, stretched, and free of oils and butters. If not, she plans a longer appointment, with washing and detangling as an add-on service
+- **Pain points** (how often · what it costs):
+  - Bookings that go wrong, such as no-shows: about once or twice a month · lost income, because a no-show is hard to fill on short notice
+  - Missed or late replies: sometimes · lost income
+  - Answering calls and messages: throughout the day, at all times · her time
+- **Tools they use now:** Phone calls, texts, Instagram, and the notes on her phone.
+- **What they've tried / wish existed:** She wishes there were an official way for clients to make appointments, with some style to it. A simple version would be fine too. She recently started taking initial deposits to protect her income from no-shows.
+- **Best quote:** "I do miss messages sometimes or respond late, because it is hard to juggle everything at once, and that costs me money."
 
 ### Conversation #2 · [date] TODO · …
 
@@ -40,24 +46,31 @@ She wants an official way for clients to make appointments, and she wants bookin
 
 ```mermaid
 flowchart TD
-  A["Client calls"] --> D["TODO: how she and the client settle on a style, date and time"]
+  A["Client calls"] --> D["She replies herself,<br/>throughout the day 🔴 🔁"]
   B["Client texts"] --> D
   C["Client messages on Instagram"] --> D
-  D --> E["She writes the appointment down in one place"]
-  E --> F["TODO: what happens before the client arrives"]
+  D --> Q["She asks every client the same questions:<br/>style, length, size, inspo pics,<br/>who supplies the hair, how it will arrive 🔁"]
+  D --> M["Some messages are missed<br/>or answered late 🕳️"]
+  M --> L["Lost income"]
+  Q --> P["She takes an initial deposit"]
+  P --> E["She writes the appointment<br/>in her phone notes 🔁"]
+  E --> F["Client arrives"]
+  E --> N["Client doesn't show ❌"]
+  N --> G["The time is hard to fill<br/>on short notice"]
+  G --> L
 ```
 
 ---
 
 ## 4. Problem Statement
 
-> **When** TODO [a specific moment that keeps happening],
-> **my partner struggles to** [what goes wrong],
-> **which costs them** [time / money / stress, with numbers from discovery].
-> **This happens because** [root cause].
-> **Right now they** [current workaround], **but** [why it falls short].
+> **When** calls, texts and Instagram messages come in throughout the day,
+> **my partner struggles to** answer everyone on time and keep every appointment from falling through,
+> **which costs them** time every day, and income when a message is missed or a client doesn't show up. Bookings go wrong about once or twice a month.
+> **This happens because** every request reaches her in a different place, and she has to juggle all of them herself.
+> **Right now they** reply to each person, write appointments in their phone notes, and take an initial deposit, **but** deposits don't stop messages from being missed, and a no-show is still hard to fill on short notice.
 
-**They'll know this is solved when:** [something your partner could observe changing] TODO
+**They'll know this is solved when:** she goes a full month without losing a client to a missed message, and has fewer no-shows than the one or two bookings a month that go wrong now.
 
 *Check: written about your partner, not you. Facts come from your discovery notes. No solution words (app, website, platform, dashboard, AI, automate…).*
 
@@ -67,7 +80,9 @@ flowchart TD
 
 | Area | Today (existing) | Desired | Gap |
 |---|---|---|---|
-| Booking | Calls, texts and Instagram messages, written down in one place | An official way for clients to make appointments | Clients have no official place to book, and she writes down every appointment herself |
+| Booking | Calls, texts and Instagram messages, written in her phone notes | An official way for clients to make appointments | Requests are spread across three places, so some are missed or answered late |
+| Appointment details | She asks every client the same questions, one conversation at a time | TODO: check with her that she would like these answered up front | She can only plan the length of an appointment after going back and forth |
+| No-shows | An initial deposit, which she started recently | Her income is protected when a client doesn't show up | Deposits help, but the empty time is still hard to fill |
 | Standing out | The same calls, texts and messages | Booking that has style and is not bland or boring. Simple is fine if that is too much | Booking does not show any of her style |
 
 **Solution type:** Custom app. She wants booking to have its own style, and a page we design ourselves gives us full control over the look. It can also be kept simple, which she said is fine.
@@ -78,19 +93,25 @@ flowchart TD
 
 | Feature (what it does) | Benefit for the partner | MVP or Later? |
 |---|---|---|
-| Clients pick a style, size, length, date and time, and send a request | TODO | MVP |
-| The owner signs in and approves or declines each request | TODO | MVP |
-| TODO | TODO | Later |
+| Clients answer the questions she always asks (style, size, length, who supplies the hair, how their hair will arrive, an inspo link), pick a date and time, and send a request | Requests arrive complete and in one list, so she asks less and fewer get lost in her messages | MVP |
+| The owner signs in, sees which appointments need extra time, and approves or declines each request | She can plan her day before she says yes, and answer requests when she has a free moment, not throughout the day | MVP |
+| The booking page explains the deposit, and the owner marks when it is received | Clients know before they ask, and she can see which appointments are protected | Later |
+| Clients upload inspo pics instead of pasting a link | Easier for clients, and she loves to see them | Later |
+| The owner gets an alert for each new request | She doesn't have to keep checking for requests | Later |
+| Clients get a reminder before their appointment | Fewer no-shows, or earlier notice so she can fill the time | Later |
 
 **MVP (2–3 features):**
-- A booking page where clients choose a style, size, length, date and time, and send a request
-- A private page where the owner approves or declines each request
+- A booking page where clients answer the questions she always asks, pick a date and time, and send a request
+- A private page where the owner sees which appointments need extra time, and approves or declines each request
 
 **Later:**
-- TODO
+- Deposit notice for clients, and a "deposit received" mark for the owner
+- Inspo pic uploads
+- Alerts for new requests
+- Reminders for clients before their appointment
 
 **Not doing:**
-- Online payments or deposits
+- Collecting payments or deposits online
 - Client accounts
 - A full calendar system
 
@@ -125,11 +146,11 @@ flowchart LR
 
 *One page, written in **plain language**: no tech jargon. You should be able to hand this to your partner.*
 
-**The problem we heard:** [1–2 sentences, in their words] TODO
+**The problem we heard:** Answering calls and messages takes up time all day, and it is hard to juggle everything at once. When you miss a message or a client doesn't show up, it costs you money.
 
-**What we're building:** A booking page with its own style, where your clients choose what they want and ask for a date and time. You get a private page that shows every request in one list.
+**What we're building:** A booking page with its own style, where your clients answer the questions you always ask and request a date and time. You get a private page that shows every request in one list, and which ones need extra time.
 
-**How it will help:** [time saved, money saved, fewer mistakes] TODO
+**How it will help:** Requests come to one list with the details already filled in, so fewer get missed and you spend less time going back and forth.
 
 **What you'll need to do:** Share the link with your clients, then open your private page to approve or decline each request.
 
