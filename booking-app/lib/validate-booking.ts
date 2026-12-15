@@ -1,10 +1,13 @@
-import { LENGTHS, SIZES, STYLES } from "./options";
+import { HAIR, LENGTHS, SIZES, STYLES } from "./options";
 
-// What the client fills in. Every value arrives from the form as text.
+// What the client fills in.
 export type BookingRequest = {
   style: string;
   size: string;
   length: string;
+  hair: string;
+  prep: string[]; // the PREP items the client ticked
+  inspo: string; // a link, or empty
   date: string; // "2026-12-20"
   time: string; // "10:30"
   name: string;
@@ -37,6 +40,14 @@ export function validateBooking(
   }
   if (!SIZES.includes(request.size)) errors.size = "Pick a size.";
   if (!LENGTHS.includes(request.length)) errors.length = "Pick a length.";
+  if (!HAIR.includes(request.hair)) errors.hair = "Pick who supplies the hair.";
+
+  // The owner will click this link, so only allow ordinary web addresses.
+  if (request.inspo && !/^https?:\/\/\S+$/i.test(request.inspo)) {
+    errors.inspo = "Paste the full link, starting with https://";
+  } else if (request.inspo.length > 500) {
+    errors.inspo = "That link is too long.";
+  }
 
   const isRealDate =
     /^\d{4}-\d{2}-\d{2}$/.test(request.date) &&
