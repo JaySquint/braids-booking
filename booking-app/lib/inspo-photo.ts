@@ -31,7 +31,7 @@ export function checkPhoto(
     if (style === CUSTOM_STYLE) {
       return {
         photo: null,
-        error: "Custom styles need an inspo pic, so she can see the style.",
+        error: "Custom styles need an inspo pic, so I can see the style.",
       };
     }
     return { photo: null };
