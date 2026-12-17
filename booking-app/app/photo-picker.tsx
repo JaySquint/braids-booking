@@ -83,7 +83,7 @@ export function PhotoPicker({
       </legend>
       <p className="hint">
         {required
-          ? "Show her the style you want. A screenshot works."
+          ? "Show me the style you want. A screenshot works."
           : "Love a look? Add a photo of it. A screenshot works."}
       </p>
       {photo && (
