@@ -7,6 +7,7 @@ import {
   isOwner,
   startOwnerSession,
 } from "@/lib/owner-session";
+import { checkPhoto } from "@/lib/inspo-photo";
 import { PREP } from "@/lib/options";
 import {
   type BookingErrors,
@@ -39,7 +40,6 @@ export async function requestBooking(
     hair: readText(form, "hair"),
     // Checkboxes share one name, so getAll returns every ticked box.
     prep: PREP.filter((item) => form.getAll("prep").includes(item)),
-    inspo: readText(form, "inspo"),
     date: readText(form, "date"),
     time: readText(form, "time"),
     name: readText(form, "name"),
@@ -47,10 +47,18 @@ export async function requestBooking(
     notes: readText(form, "notes"),
   };
 
+  const upload = form.get("photo");
+  const bytes =
+    upload instanceof File && upload.size > 0
+      ? new Uint8Array(await upload.arrayBuffer())
+      : null;
+  const { photo, error: photoError } = checkPhoto(bytes, values.style);
+
   const errors = validateBooking(values, nowInNewYork());
+  if (photoError) errors.photo = photoError;
   if (Object.keys(errors).length > 0) return { sent: false, errors, values };
 
-  await createBooking(values);
+  await createBooking(values, photo);
   return { sent: true, errors: {}, values };
 }
 

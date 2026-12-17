@@ -1,10 +1,18 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { formatWhen } from "@/lib/format-when";
-import { HAIR, LENGTHS, PREP, SIZES, STYLES } from "@/lib/options";
+import {
+  CUSTOM_STYLE,
+  HAIR,
+  LENGTHS,
+  PREP,
+  SIZES,
+  STYLES,
+} from "@/lib/options";
 import { type BookingFormState, requestBooking } from "./actions";
 import { BraidArt } from "./braid-art";
+import { type PickedPhoto, PhotoPicker } from "./photo-picker";
 
 const EMPTY: BookingFormState = { sent: false, errors: {}, values: null };
 
@@ -13,6 +21,23 @@ export function BookingForm() {
   // pending is true while the server is working.
   const [state, formAction, pending] = useActionState(requestBooking, EMPTY);
   const { errors, values } = state;
+  // Which style is picked, so a Custom style can ask for its photo.
+  const [chosenStyle, setChosenStyle] = useState("");
+  const [photo, setPhoto] = useState<PickedPhoto | null>(null);
+  // Hides the server's photo message once the client picks another photo.
+  const [photoChanged, setPhotoChanged] = useState(false);
+
+  function changePhoto(next: PickedPhoto | null) {
+    setPhoto(next);
+    setPhotoChanged(true);
+  }
+
+  // The photo isn't in a named field, so add it to what the form sends.
+  function send(form: FormData) {
+    if (photo) form.set("photo", photo.file);
+    setPhotoChanged(false);
+    formAction(form);
+  }
 
   if (state.sent && values) {
     return (
@@ -30,8 +55,13 @@ export function BookingForm() {
   }
 
   return (
-    <form action={formAction} noValidate>
-      <fieldset>
+    <form action={send} noValidate>
+      <fieldset
+        onChange={(event) => {
+          const target: EventTarget = event.target; // the radio that changed
+          if (target instanceof HTMLInputElement) setChosenStyle(target.value);
+        }}
+      >
         <legend>Style</legend>
         <div className="styles">
           {STYLES.map((style) => (
@@ -42,7 +72,11 @@ export function BookingForm() {
                 value={style.name}
                 defaultChecked={values?.style === style.name}
               />
-              <BraidArt strands={style.strands} twisted={style.twisted} />
+              <BraidArt
+                strands={style.strands}
+                twisted={style.twisted}
+                mixed={style.mixed}
+              />
               <span>{style.name}</span>
             </label>
           ))}
@@ -94,16 +128,12 @@ export function BookingForm() {
         </div>
       </fieldset>
 
-      <label>
-        Link to an inspo pic (optional)
-        <input
-          type="url"
-          name="inspo"
-          placeholder="https://"
-          defaultValue={values?.inspo}
-        />
-        <FieldError message={errors.inspo} />
-      </label>
+      <PhotoPicker
+        photo={photo}
+        onChange={changePhoto}
+        required={chosenStyle === CUSTOM_STYLE}
+        serverError={photoChanged ? undefined : errors.photo}
+      />
 
       <div className="pair">
         <label>

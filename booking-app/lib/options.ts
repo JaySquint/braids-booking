@@ -1,14 +1,19 @@
 // Everything the partner may want to reword lives in this one file.
-// PLACEHOLDERS: confirm the styles, sizes and lengths with her first.
+// The styles, sizes and lengths were checked with her in December 2026.
 
-// Use her real business name only after she says it can be public.
-export const BUSINESS_NAME = "Braids by appointment";
+// The product's name, not her business name.
+export const BUSINESS_NAME = "Braid Up";
+
+// She asked for this one. A custom look is hard to describe, so it needs an
+// inspo pic.
+export const CUSTOM_STYLE = "Custom";
 
 export const STYLES = [
   { name: "Box braids", strands: 4, twisted: false },
   { name: "Knotless braids", strands: 6, twisted: false },
   { name: "Cornrows", strands: 8, twisted: false },
   { name: "Twists", strands: 5, twisted: true },
+  { name: CUSTOM_STYLE, strands: 5, twisted: false, mixed: true },
 ];
 
 export const SIZES = ["Small", "Medium", "Large", "Not sure"];

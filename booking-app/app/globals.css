@@ -232,3 +232,63 @@ main > h1 {
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
+
+/* Inspo pic: the client's preview and the owner's thumbnail. */
+.photo-preview,
+.inspo-thumb {
+  display: block;
+  border: 2px solid var(--ink);
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+
+.photo-preview {
+  width: 100%;
+  max-height: 20rem;
+  margin-bottom: 0.75rem;
+}
+
+.photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Looks like a button. The real file box covers it invisibly, like the
+   choices above. */
+.photo-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photo-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.photo-button:has(:focus-visible) {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}
+
+.inspo-link {
+  display: inline-block;
+  margin: 0.25rem 0;
+}
+
+.inspo-thumb {
+  width: 8rem;
+  height: 8rem;
+  margin-bottom: 0.25rem;
+}

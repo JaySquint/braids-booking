@@ -76,12 +76,23 @@ function BookingList({
             </p>
             <p>Braiding hair: {booking.hair}</p>
             <PrepNote done={booking.prep} />
-            {booking.inspo && (
-              <p>
-                <a href={booking.inspo} target="_blank" rel="noreferrer">
-                  See inspo pic
-                </a>
-              </p>
+            {booking.hasPhoto && (
+              <a
+                href={`/owner/photo/${booking.id}`}
+                target="_blank"
+                className="inspo-link"
+              >
+                {/* A private photo behind her sign-in, which next/image
+                    can't fetch, so a plain img is right here. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/owner/photo/${booking.id}`}
+                  alt={`Inspo pic for ${booking.style}`}
+                  className="inspo-thumb"
+                  loading="lazy"
+                />
+                <span>See full inspo pic</span>
+              </a>
             )}
             <p>
               {booking.name} · {booking.contact}
