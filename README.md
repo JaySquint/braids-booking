@@ -1,4 +1,4 @@
-# [Product Name] TODO
+# Braid Up
 
 > A simple, official way for a growing braiding business to take appointments, with a look that stands out.
 
@@ -93,20 +93,20 @@ flowchart TD
 
 | Feature (what it does) | Benefit for the partner | MVP or Later? |
 |---|---|---|
-| Clients answer the questions she always asks (style, size, length, who supplies the hair, how their hair will arrive, an inspo link), pick a date and time, and send a request | Requests arrive complete and in one list, so she asks less and fewer get lost in her messages | MVP |
+| Clients answer the questions she always asks (style, size, length, who supplies the hair, how their hair will arrive, an optional inspo pic), pick a date and time, and send a request | Requests arrive complete and in one list, so she asks less and fewer get lost in her messages | MVP |
 | The owner signs in, sees which appointments need extra time, and approves or declines each request | She can plan her day before she says yes, and answer requests when she has a free moment, not throughout the day | MVP |
+| A "Custom" style that needs an inspo pic, uploaded from the client's phone | She can see exactly what a client wants, even for a style that isn't on the list. Added after her feedback | MVP |
 | The booking page explains the deposit, and the owner marks when it is received | Clients know before they ask, and she can see which appointments are protected | Later |
-| Clients upload inspo pics instead of pasting a link | Easier for clients, and she loves to see them | Later |
 | The owner gets an alert for each new request | She doesn't have to keep checking for requests | Later |
 | Clients get a reminder before their appointment | Fewer no-shows, or earlier notice so she can fill the time | Later |
 
 **MVP (2–3 features):**
 - A booking page where clients answer the questions she always asks, pick a date and time, and send a request
 - A private page where the owner sees which appointments need extra time, and approves or declines each request
+- Added after her feedback: a "Custom" style, with a required inspo pic
 
 **Later:**
 - Deposit notice for clients, and a "deposit received" mark for the owner
-- Inspo pic uploads
 - Alerts for new requests
 - Reminders for clients before their appointment
 
@@ -128,7 +128,7 @@ flowchart TD
 |---|---|---|
 | Front end / interface | Next.js and React (TypeScript) | Works from any link, and we control the whole look |
 | Back end / automation logic | Next.js Server Actions | The form calls a server function directly, so there is no separate API to build |
-| Data | Neon (a hosted Postgres database) | Bookings are saved online, the free plan is enough, it connects to Vercel in a few clicks, and only our server holds the key that can read client details |
+| Data | Neon (a hosted Postgres database), which also holds the inspo pics | Bookings are saved online, the free plan is enough, it connects to Vercel in a few clicks, and only our server holds the key that can read client details |
 | Outside services / APIs | None yet | TODO: how she wants to hear about new requests |
 | Hosting / where it runs | Vercel, connected to the Neon database | Made for Next.js, with a free live link, and every merge to main goes live on its own |
 
@@ -148,7 +148,7 @@ flowchart LR
 
 **The problem we heard:** Answering calls and messages takes up time all day, and it is hard to juggle everything at once. When you miss a message or a client doesn't show up, it costs you money.
 
-**What we're building:** A booking page with its own style, where your clients answer the questions you always ask and request a date and time. You get a private page that shows every request in one list, and which ones need extra time.
+**What we're building:** A booking page with its own style, where your clients answer the questions you always ask, add an inspo pic, and request a date and time. You get a private page that shows every request in one list, and which ones need extra time.
 
 **How it will help:** Requests come to one list with the details already filled in, so fewer get missed and you spend less time going back and forth.
 
@@ -171,22 +171,14 @@ TODO: add screenshots of the booking form and the owner page
 
 ## 10. Partner Feedback
 
-**Date and format:** [in person / video call] TODO
+**Date and format:** TODO: date · she tried the live link
 
-- "Quote 1" TODO
-- "Quote 2" TODO
+- "It's easy to understand."
+- "It can definitely help me organize myself better."
 
-**What worked:** TODO
-**What didn't / was confusing:** TODO
-**What they'd want next:** TODO
-
----
-
-## 11. Team *(pairs only)*
-
-| Teammate | What I did (discovery, features, files) |
-|---|---|
-| Jhonny Reyes | TODO |
+**What worked:** The booking page was easy to understand, and having every request in one list can help her stay organized.
+**What didn't / was confusing:** Nothing confusing. Clients had no way to ask for a style that isn't on the list.
+**What they'd want next:** A "Custom" style that requires an inspo pic, so she can see the style in a picture. We built this: clients now upload a photo from their phone, and she sees it with the request.
 
 ---
 

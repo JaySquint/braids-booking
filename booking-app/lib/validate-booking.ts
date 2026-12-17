@@ -7,7 +7,6 @@ export type BookingRequest = {
   length: string;
   hair: string;
   prep: string[]; // the PREP items the client ticked
-  inspo: string; // a link, or empty
   date: string; // "2026-12-20"
   time: string; // "10:30"
   name: string;
@@ -15,7 +14,10 @@ export type BookingRequest = {
   notes: string;
 };
 
-export type BookingErrors = Partial<Record<keyof BookingRequest, string>>;
+// "photo" is the inspo pic, which is checked apart from the text answers.
+export type BookingErrors = Partial<
+  Record<keyof BookingRequest | "photo", string>
+>;
 
 // The current New York time as "2026-12-15T10:30". A hosted server usually
 // runs on UTC, so we have to ask for the partner's time zone.
@@ -42,13 +44,6 @@ export function validateBooking(
   if (!LENGTHS.includes(request.length)) errors.length = "Pick a length.";
   if (!HAIR.includes(request.hair)) errors.hair = "Pick who supplies the hair.";
 
-  // The owner will click this link, so only allow ordinary web addresses.
-  if (request.inspo && !/^https?:\/\/\S+$/i.test(request.inspo)) {
-    errors.inspo = "Paste the full link, starting with https://";
-  } else if (request.inspo.length > 500) {
-    errors.inspo = "That link is too long.";
-  }
-
   const isRealDate =
     /^\d{4}-\d{2}-\d{2}$/.test(request.date) &&
     !Number.isNaN(Date.parse(request.date));
@@ -62,7 +57,8 @@ export function validateBooking(
   }
 
   if (!request.name) errors.name = "Enter your name.";
-  else if (request.name.length > 80) errors.name = "Use 80 characters or fewer.";
+  else if (request.name.length > 80)
+    errors.name = "Use 80 characters or fewer.";
 
   if (!request.contact) {
     errors.contact = "Enter a phone number or Instagram handle.";
