@@ -128,14 +128,14 @@ flowchart TD
 |---|---|---|
 | Front end / interface | Next.js and React (TypeScript) | Works from any link, and we control the whole look |
 | Back end / automation logic | Next.js Server Actions | The form calls a server function directly, so there is no separate API to build |
-| Data | A JSON file for now. Planned: Supabase | The file let us build and test the flow first. A hosted site needs a real database |
+| Data | Neon (a hosted Postgres database) | Bookings are saved online, the free plan is enough, it connects to Vercel in a few clicks, and only our server holds the key that can read client details |
 | Outside services / APIs | None yet | TODO: how she wants to hear about new requests |
 | Hosting / where it runs | Runs locally for now. Planned: Vercel | Made for Next.js, with a free live link |
 
 ### Architecture
 ```mermaid
 flowchart LR
-  T["Client sends the booking form"] --> L["Logic: Server Action checks every field"] --> D[("Data: bookings, in a JSON file for now")]
+  T["Client sends the booking form"] --> L["Logic: Server Action checks every field"] --> D[("Data: bookings table in Neon")]
   D --> O["Owner page, password required"]
   O -->|"Action: approve or decline"| D
 ```
