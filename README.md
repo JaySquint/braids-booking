@@ -3,8 +3,8 @@
 > A simple, official way for a growing braiding business to take appointments, with a look that stands out.
 
 **Partner:** An independent hairstylist and braider · **Partner's role:** Owner
-**Team:** Jhonny Reyes · **Course:** CMP 464/343 Product 2 · **Last updated:** December 15, 2026
-**Live demo:** TODO
+**Team:** Jhonny Reyes · **Course:** CMP 464/343 Product 2 · **Last updated:** December 17, 2026
+**Live demo:** https://braids-booking-inky.vercel.app
 
 ---
 
@@ -130,7 +130,7 @@ flowchart TD
 | Back end / automation logic | Next.js Server Actions | The form calls a server function directly, so there is no separate API to build |
 | Data | Neon (a hosted Postgres database) | Bookings are saved online, the free plan is enough, it connects to Vercel in a few clicks, and only our server holds the key that can read client details |
 | Outside services / APIs | None yet | TODO: how she wants to hear about new requests |
-| Hosting / where it runs | Runs locally for now. Planned: Vercel | Made for Next.js, with a free live link |
+| Hosting / where it runs | Vercel, connected to the Neon database | Made for Next.js, with a free live link, and every merge to main goes live on its own |
 
 ### Architecture
 ```mermaid
@@ -162,7 +162,10 @@ flowchart LR
 
 *Screenshots, a GIF, a video (under 2 min), or a live link. For automations, show the whole flow from trigger to result.*
 
-TODO: add a screenshot, video or live link
+- Clients book at https://braids-booking-inky.vercel.app
+- The owner approves and declines at https://braids-booking-inky.vercel.app/owner (password required)
+
+TODO: add screenshots of the booking form and the owner page
 
 ---
 
