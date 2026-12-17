@@ -1,11 +1,8 @@
-import { randomUUID } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { neon } from "@neondatabase/serverless";
 import type { BookingRequest } from "./validate-booking";
 
-// The only file that knows where bookings are stored.
-// For now that is a JSON file on this computer. Before going live, rewrite
-// these three functions to use Supabase. No other file has to change.
+// The only file that knows where bookings are stored: a table in a Neon
+// Postgres database. db/bookings.sql creates that table.
 
 export type BookingStatus = "pending" | "approved" | "declined";
 
@@ -14,43 +11,41 @@ export type Booking = BookingRequest & {
   status: BookingStatus;
 };
 
-const FILE = path.join(process.cwd(), "data", "bookings.json");
-
-export async function listBookings(): Promise<Booking[]> {
-  let text: string;
-  try {
-    text = await readFile(FILE, "utf8");
-  } catch (error) {
-    // No file yet means nobody has booked yet. Any other error is real.
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
-    throw error;
-  }
-
-  const bookings: Booking[] = JSON.parse(text);
-  return bookings.sort((a, b) =>
-    `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`),
-  );
+// The connection string can read every booking, so this file must only run
+// on the server. Never give DATABASE_URL a NEXT_PUBLIC_ name.
+function database() {
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error("Set DATABASE_URL first.");
+  return neon(url);
 }
 
-async function saveAll(bookings: Booking[]): Promise<void> {
-  await mkdir(path.dirname(FILE), { recursive: true });
-  await writeFile(FILE, JSON.stringify(bookings, null, 2));
+export async function listBookings(): Promise<Booking[]> {
+  // Read the date and time back as text ("2027-01-16", "10:00"), the same
+  // shape the form sends, so nothing turns them into time-zone-shifted Dates.
+  const rows = await database()`
+    select id, status, style, size, length, hair, prep, inspo,
+           date::text as date, to_char(time, 'HH24:MI') as time,
+           name, contact, notes
+    from bookings
+    order by date, time`;
+  return rows as Booking[];
 }
 
 export async function createBooking(request: BookingRequest): Promise<void> {
-  const bookings = await listBookings();
-  bookings.push({ ...request, id: randomUUID(), status: "pending" });
-  await saveAll(bookings);
+  // The database fills in the id and the "pending" status.
+  const { style, size, length, hair, prep, inspo, date, time } = request;
+  const { name, contact, notes } = request;
+  await database()`
+    insert into bookings
+      (style, size, length, hair, prep, inspo, date, time, name, contact, notes)
+    values
+      (${style}, ${size}, ${length}, ${hair}, ${prep}::text[], ${inspo},
+       ${date}, ${time}, ${name}, ${contact}, ${notes})`;
 }
 
 export async function setBookingStatus(
   id: string,
   status: BookingStatus,
 ): Promise<void> {
-  const bookings = await listBookings();
-  await saveAll(
-    bookings.map((booking) =>
-      booking.id === id ? { ...booking, status } : booking,
-    ),
-  );
+  await database()`update bookings set status = ${status} where id = ${id}`;
 }

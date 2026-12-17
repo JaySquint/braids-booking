@@ -42,6 +42,3 @@ next-env.d.ts
 
 # keep the example env file, which has no real values
 !.env.example
-
-# booking requests contain client names and contact info: never commit them
-/data/
