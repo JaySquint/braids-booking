@@ -172,7 +172,11 @@ flowchart LR
 - Clients book at https://braids-booking-inky.vercel.app
 - The owner approves and declines at https://braids-booking-inky.vercel.app/owner (password required)
 
-TODO: add screenshots of the booking form and the owner page
+From a client's request to the owner's decision, on a phone. The clients shown are made up.
+
+| 1. Client picks a style | 2. Client adds an inspo pic, date and time | 3. Request is sent | 4. Owner approves or declines |
+|---|---|---|---|
+| ![Booking page with five style cards, Custom selected](docs/screenshots/1-pick-a-style.png) | ![Booking form with an inspo pic, date, time, name and contact filled in](docs/screenshots/2-add-inspo-pic.png) | ![Confirmation that the request was sent and isn't confirmed yet](docs/screenshots/3-request-sent.png) | ![Owner page with one new request, its inspo pic, and one approved appointment](docs/screenshots/4-owner-page.png) |
 
 ---
 
