@@ -186,4 +186,16 @@ TODO: add screenshots of the booking form and the owner page
 
 *What you didn't know at first, how you figured it out (which tools, tutorials and AI), where the AI got it wrong, and what you'd do differently.*
 
-TODO
+**What I didn't know at first, and how I figured it out:**
+Before this project, I didn't know how to interview a real business owner. Doing it helped me develop my people skills. I also learned to use a different AI agent from the one I used for my first product, switching from GitHub Copilot to Claude Code. Claude taught me how to use Vercel and Neon to connect a database and put a site online.
+
+**Where the AI got it wrong:**
+- It put the wrong wording on the website. The booking page is supposed to sound like the stylist talking to her clients, but the AI wrote "so she can see the style" instead of "so I can see the style."
+- It added extra sections to the README that weren't in the spec template, and I had to tell it to follow the template fully.
+
+I caught these by reading what clients would see on the site and comparing the README to the template.
+
+**What I'd do differently:**
+- **Start earlier:** I would interview my partner sooner. We first talked on December 6, which was after the November 30 due date.
+- **Test sooner:** I would show her a working version earlier. She asked for the Custom style as soon as she tried the site, and I could have found that out before it went live.
+- **Ask better questions:** In the first interview, I would ask what happens when a client wants a style that isn't on her list.
