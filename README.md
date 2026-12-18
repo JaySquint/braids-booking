@@ -207,6 +207,6 @@ Before this project, I didn't know how to interview a real business owner. Doing
 I caught these by reading what clients would see on the site and comparing the README to the template.
 
 **What I'd do differently:**
-- **Start earlier:** I would interview my partner sooner. We first talked on December 6, which was after the November 30 due date.
+- **Start earlier:** I would interview my partner sooner. We first talked on December 6.
 - **Test sooner:** I would show her a working version earlier. She asked for the Custom style as soon as she tried the site, and I could have found that out before it went live.
 - **Ask better questions:** In the first interview, I would ask what happens when a client wants a style that isn't on her list.
