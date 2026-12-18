@@ -171,7 +171,7 @@ TODO: add screenshots of the booking form and the owner page
 
 ## 10. Partner Feedback
 
-**Date and format:** TODO: date · she tried the live link
+**Date and format:** December 17, 2026 · she tried the live link
 
 - "It's easy to understand."
 - "It can definitely help me organize myself better."
