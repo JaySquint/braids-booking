@@ -23,20 +23,27 @@ She wants an official way for clients to make appointments, and she wants bookin
 *One entry per conversation. Use the notes template from the Discovery Guide.*
 
 ### Conversation #1 · December 6, 2026 · in person · with owner
-- **Their goals:** Grow the business, have an official way for clients to book, and have that booking feel stylish instead of bland. TODO: what growth looks like for her
+- **Their goals:** Grow the business, have an official way for clients to book, and have that booking feel stylish instead of bland. Conversation #2 covers what growth looks like for her
 - **How the work happens today:** Clients call, text or message her on Instagram to make an appointment. She replies to each one herself, takes an initial deposit (a recent change), and writes the appointment in the notes on her phone. She always asks for:
   - the exact style, length and size, plus inspo pics, which she loves to see
   - whether the client is bringing hair or she is supplying it, which costs extra
   - whether the client's hair will arrive washed, detangled, stretched, and free of oils and butters. If not, she plans a longer appointment, with washing and detangling as an add-on service
 - **Pain points** (how often · what it costs):
-  - Bookings that go wrong, such as no-shows: about once or twice a month · lost income, because a no-show is hard to fill on short notice
+  - No-shows: about once or twice a month (confirmed in Conversation #2) · lost income, because a no-show is hard to fill on short notice
   - Missed or late replies: sometimes · lost income
   - Answering calls and messages: throughout the day, at all times · her time
 - **Tools they use now:** Phone calls, texts, Instagram, and the notes on her phone.
 - **What they've tried / wish existed:** She wishes there were an official way for clients to make appointments, with some style to it. A simple version would be fine too. She recently started taking initial deposits to protect her income from no-shows.
 - **Best quote:** "I do miss messages sometimes or respond late, because it is hard to juggle everything at once, and that costs me money."
 
-### Conversation #2 · [date] TODO · …
+### Conversation #2 · December 17, 2026 · follow-up questions · with owner
+- **Their goals:** A steady flow of clients, and enough income to do hair full time.
+- **Pain points** (how often · what it costs): She confirmed that "once or twice a month" was mostly about no-shows.
+- **What they've tried / wish existed:**
+  - She wants clients to answer her usual questions on the site.
+  - She wants a text for each new request.
+- **What solved looks like:** She agreed with our line: a full month without losing a client to a missed message, and fewer no-shows.
+- **Best quote:** "It would save a lot of time if they answer my usual questions on the site."
 
 ---
 
@@ -66,11 +73,11 @@ flowchart TD
 
 > **When** calls, texts and Instagram messages come in throughout the day,
 > **my partner struggles to** answer everyone on time and keep every appointment from falling through,
-> **which costs them** time every day, and income when a message is missed or a client doesn't show up. Bookings go wrong about once or twice a month.
+> **which costs them** time every day, and income when a message is missed or a client doesn't show up. No-shows happen about once or twice a month.
 > **This happens because** every request reaches her in a different place, and she has to juggle all of them herself.
 > **Right now they** reply to each person, write appointments in their phone notes, and take an initial deposit, **but** deposits don't stop messages from being missed, and a no-show is still hard to fill on short notice.
 
-**They'll know this is solved when:** she goes a full month without losing a client to a missed message, and has fewer no-shows than the one or two bookings a month that go wrong now.
+**They'll know this is solved when:** she goes a full month without losing a client to a missed message, and has fewer no-shows than the one or two a month she has now.
 
 *Check: written about your partner, not you. Facts come from your discovery notes. No solution words (app, website, platform, dashboard, AI, automate…).*
 
@@ -81,7 +88,7 @@ flowchart TD
 | Area | Today (existing) | Desired | Gap |
 |---|---|---|---|
 | Booking | Calls, texts and Instagram messages, written in her phone notes | An official way for clients to make appointments | Requests are spread across three places, so some are missed or answered late |
-| Appointment details | She asks every client the same questions, one conversation at a time | TODO: check with her that she would like these answered up front | She can only plan the length of an appointment after going back and forth |
+| Appointment details | She asks every client the same questions, one conversation at a time | Clients answer her usual questions before she replies, which she says would save a lot of time | She can only plan the length of an appointment after going back and forth |
 | No-shows | An initial deposit, which she started recently | Her income is protected when a client doesn't show up | Deposits help, but the empty time is still hard to fill |
 | Standing out | The same calls, texts and messages | Booking that has style and is not bland or boring. Simple is fine if that is too much | Booking does not show any of her style |
 
@@ -97,7 +104,7 @@ flowchart TD
 | The owner signs in, sees which appointments need extra time, and approves or declines each request | She can plan her day before she says yes, and answer requests when she has a free moment, not throughout the day | MVP |
 | A "Custom" style that needs an inspo pic, uploaded from the client's phone | She can see exactly what a client wants, even for a style that isn't on the list. Added after her feedback | MVP |
 | The booking page explains the deposit, and the owner marks when it is received | Clients know before they ask, and she can see which appointments are protected | Later |
-| The owner gets an alert for each new request | She doesn't have to keep checking for requests | Later |
+| The owner gets a text for each new request | She doesn't have to keep checking for requests. She asked for a text | Later |
 | Clients get a reminder before their appointment | Fewer no-shows, or earlier notice so she can fill the time | Later |
 
 **MVP (2–3 features):**
@@ -107,7 +114,7 @@ flowchart TD
 
 **Later:**
 - Deposit notice for clients, and a "deposit received" mark for the owner
-- Alerts for new requests
+- Text alerts to the owner for new requests
 - Reminders for clients before their appointment
 
 **Not doing:**
@@ -129,7 +136,7 @@ flowchart TD
 | Front end / interface | Next.js and React (TypeScript) | Works from any link, and we control the whole look |
 | Back end / automation logic | Next.js Server Actions | The form calls a server function directly, so there is no separate API to build |
 | Data | Neon (a hosted Postgres database), which also holds the inspo pics | Bookings are saved online, the free plan is enough, it connects to Vercel in a few clicks, and only our server holds the key that can read client details |
-| Outside services / APIs | None yet | TODO: how she wants to hear about new requests |
+| Outside services / APIs | None yet. Planned: a text messaging service | She wants a text for each new request |
 | Hosting / where it runs | Vercel, connected to the Neon database | Made for Next.js, with a free live link, and every merge to main goes live on its own |
 
 ### Architecture
